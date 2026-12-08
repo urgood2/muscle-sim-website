@@ -6,6 +6,7 @@
 {{ if in (slice "about" "work" "links") .Layout }}<link rel="stylesheet" href="/css/bootstrap.min.css">{{ end }}
 {{ $css := resources.FromString "css/site.css" (printf "%s\n%s\n%s" (readFile "static/css/style.css") (readFile "static/css/my_style.css") (readFile "static/css/refinements.css")) | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if eq .Layout "playtest" }}<link rel="icon" type="image/png" href="/images/playtest/itpf_shortcut_256.png">{{ $ptCss := resources.FromString "css/playtest.css" (readFile "static/css/playtest.css") | minify | fingerprint }}<link rel="stylesheet" href="{{ $ptCss.RelPermalink }}">{{ end }}
 {{ $title := partial "page-title.html" . }}
 {{ if .IsHome }}{{ $title = .Site.Title }}{{ else }}{{ $title = printf "%s | %s" $title .Site.Title }}{{ end }}
 {{ $description := .Description | default (.Summary | plainify) | default .Site.Params.description }}

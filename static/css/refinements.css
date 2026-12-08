@@ -51,3 +51,10 @@ pre { overflow:auto; max-width:100%; }table { display:block; overflow:auto; max-
 .signup-landing__shell { min-width:0; grid-template-columns:minmax(0,1fr); }.signup-landing__panel,.signup-landing__copy { min-width:0; }
 .signup-landing__eyebrow,.signup-landing h1 { overflow-wrap:anywhere; }.signup-landing h1 { font-size:clamp(24px,6vw,36px); }
 @media(max-width:560px) { .brand { font-size:20px; }.nav-items a { font-size:15px; }.home-feed .game-feature { grid-template-columns:96px minmax(0,1fr); padding:12px; gap:12px; }.home-feed .game-feature h2 { font-size:18px; }.home-feed .game-feature p { font-size:13px; }.home-feed .retro-btn { font-size:12px; }.signup-landing__copy { padding:24px 16px; } }
+.game-feature__actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+.game-feature__actions .retro-btn { margin:0; }
+.game-feature__playtest { font-family:'Cascadia Code',monospace; font-size:13px; }
+.playtest-callout { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 18px; padding:14px 16px; margin:0 0 22px; background:var(--bg-secondary); border:2px solid var(--dark); box-shadow:4px 4px 0 var(--dark); }
+.playtest-callout p { margin:0; font-size:14px; flex:1 1 320px; }
+.playtest-callout p strong { font-family:'Cascadia Code',monospace; font-weight:700; }
+.playtest-callout .retro-btn { margin:0; }

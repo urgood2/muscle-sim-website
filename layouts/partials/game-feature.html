@@ -2,5 +2,5 @@
 <section class="game-feature" aria-labelledby="featured-game">
 <a href="/games/into-the-planets-flesh/"><img src="/images/planet/header.jpg" width="460" height="215" alt="{{ $game.name }}"></a>
 <div><h2 id="featured-game"><a href="/games/into-the-planets-flesh/">{{ $game.name }}</a></h2>
-<p>{{ if .IsHome }}{{ index (split $game.short_description ". ") 0 }}.{{ else }}{{ $game.short_description }}{{ end }}</p><a class="retro-btn" href="{{ $game.steam_url }}">Add to your wishlist</a></div>
+<p>{{ if .IsHome }}{{ index (split $game.short_description ". ") 0 }}.{{ else }}{{ $game.short_description }}{{ end }}</p><div class="game-feature__actions"><a class="retro-btn" href="{{ $game.steam_url }}">Add to your wishlist</a><a class="game-feature__playtest" href="/playtest/">Join 1.0 Playtest ({{ .Site.Data.playtest.window_short }})</a></div></div>
 </section>

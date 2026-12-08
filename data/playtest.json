@@ -1,0 +1,144 @@
+{
+  "game_name": "Into the Planet's Flesh",
+  "edition_label": "FULL 1.0",
+  "window_short": "Dec 16 – Jan 5",
+  "window_full": "Dec 16, 2026 – Jan 5, 2027",
+  "launch_date": "Feb 18, 2027",
+  "steam_app_id": "4724190",
+  "demo_app_id": "4797850",
+  "steam_branch": "beta",
+  "steam_url": "https://store.steampowered.com/app/4724190/Into_the_Planets_Flesh/",
+  "demo_url": "https://store.steampowered.com/app/4797850/",
+  "discord_invite_url": "https://discord.gg/VexmsXSZkd",
+  "discord_role": "@Playtester",
+  "discord_roles_channel": "#roles",
+  "discord_zone_name": "PLAYTEST ZONE",
+  "discord_channels": [
+    {
+      "name": "#playtest-start-here",
+      "purpose": "Private beta branch password, build notes & known issues"
+    },
+    {
+      "name": "#playtest-chat",
+      "purpose": "Spoiler-safe Act II–V discussion with fellow testers"
+    },
+    {
+      "name": "#playtest-bugs",
+      "purpose": "Structured bug forum for screenshots, logs & edge cases"
+    },
+    {
+      "name": "#playtest-balance",
+      "purpose": "Pacing, economy walls, Relic crafting & ending feedback"
+    }
+  ],
+  "form_config": {
+    "provider": "formsubmit",
+    "action": "https://formsubmit.co/2f732a8f870cc6d018591ee6175025de",
+    "subject": "[ITPF 1.0 Playtest] Steam Beta Key & Branch Access Request",
+    "note": "Reuses the existing FormSubmit intake endpoint from layouts/_default/about.html. Update form_config.action in data/playtest.json to route submissions to a dedicated playtest webhook or form service."
+  },
+  "campaign_highlights": [
+    "Acts I–V full campaign progression",
+    "Mining & Refinery Industry",
+    "Settlement Diplomacy & Guillotine",
+    "5×5 Relic Pavilion crafting",
+    "Portal Away-Squads & War Brood",
+    "Dual Endings + NG+"
+  ],
+  "steam_steps": [
+    {
+      "title": "Activate your Steam Beta Key",
+      "detail": "In Steam, open Games → Activate a Product on Steam… and redeem your revocable Into the Planet's Flesh (AppID 4724190) key."
+    },
+    {
+      "title": "Open Properties → Betas",
+      "detail": "Right-click Into the Planet's Flesh in your Steam Library, select Properties, and switch to the Betas tab."
+    },
+    {
+      "title": "Enter the password & pick the beta branch",
+      "detail": "Paste the private branch password pinned in #playtest-start-here, click Check Code, then select the beta branch."
+    },
+    {
+      "title": "Download & Launch",
+      "detail": "Let Steam finish the update and hit Play. If you have a Demo save (AppID 4797850), FULL 1.0 can import it right at startup."
+    }
+  ],
+  "focus_checklist": [
+    {
+      "id": "demo-import",
+      "title": "Demo → Full Save Transfer & Act I Pacing",
+      "badge": "PASS 1",
+      "open": true,
+      "items": [
+        "Cold-start FULL 1.0 and confirm Demo progression caps are lifted with smooth FPS and audio startup.",
+        "If you played the Steam Demo (AppID 4797850), test the startup Demo Save Import prompt (or manual Save → Import Demo Save) and verify resources, Growth, and buildings carry over cleanly while leaving your Demo save intact.",
+        "Watch for any frame hitches or stalls during Growth 1–4 animations and the first Prestige transition into Near Flank."
+      ]
+    },
+    {
+      "id": "acts-2-5-pacing",
+      "title": "Acts II–V Pacing, Industry & Economy Walls",
+      "badge": "ACTS II–IV",
+      "open": false,
+      "items": [
+        "Act II Mining & Refinery Industry: Digging Station ore targeting, Miners/Carriers throughput, Silo & Refinery smelting, and Blood Basin fill pacing.",
+        "Act III Settlement Diplomacy & Guillotine: Pact Hall relations, appointing Council Nobles, spending Royal Charters, and Guillotine execution flow.",
+        "Act IV War Brood, Flesh Bomb, Greenhouse & Portals: Wave defense clarity, underground Flesh Bomb excavation, Harvest Program toggles, Portal Away-Squad timers, and Living Studies staffing.",
+        "Flag any point where progression feels stuck behind an unfair resource wall or unclear next objective."
+      ]
+    },
+    {
+      "id": "relic-pavilion",
+      "title": "5×5 Relic Pavilion Crafting & Ascension",
+      "badge": "RELICS",
+      "open": false,
+      "items": [
+        "Open small, medium, and special Relic parcels and test shaped 5×5 workbench recipes.",
+        "Try Ascending duplicate relics using Sparks and check tooltip clarity, rarity chimes, and drag/grid ergonomics."
+      ]
+    },
+    {
+      "id": "dual-endings",
+      "title": "Dual Endings (Sovereign Accord vs Tainted Flood) & NG+",
+      "badge": "ENDGAME",
+      "open": false,
+      "items": [
+        "Verify both endgame routes lead cleanly into the Sluice Lever finale, Wave 8 escalation, Final Film, and Credits.",
+        "After Credits, verify Cracked Planet unlock, achievement triggers, save/reload persistence, and NG+ Spore Migration launch."
+      ]
+    },
+    {
+      "id": "platform-perf",
+      "title": "Steam Deck, macOS & Windows Performance + Localization",
+      "badge": "PLATFORMS",
+      "open": false,
+      "items": [
+        "Steam Deck / Gamepad: navigate toolbar, building panels, 5×5 Relic grid, Pact Hall, and War Brood without mouse; check focus rings and zero trapped modals.",
+        "macOS & Windows: check Retina sharpness, scroll zoom, audio output, and clean Quit → Resume save persistence.",
+        "Localization & Text Size: if testing Korean, Japanese, or Simplified Chinese (or larger text sizes), flag any missing glyphs, clipping, or overlapping buttons."
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/playtest/07_full_act2_mining_industry.png",
+      "caption": "Act II — Near Flank Mining & Refinery Industry",
+      "alt": "Into the Planet's Flesh Act II gameplay showing a giant red eye tumor above Near Flank mining stations and subterranean veins"
+    },
+    {
+      "src": "/images/playtest/08_full_act3_colony_overview.png",
+      "caption": "Act III — Expanding Colony & Mid-Game Systems",
+      "alt": "Into the Planet's Flesh Act III gameplay showing a sprawling mid-game colony with full resource HUD and toolbars"
+    },
+    {
+      "src": "/images/playtest/09_full_act4_war_brood_colony.png",
+      "caption": "Act IV — War Brood, Flesh Bomb & Portals",
+      "alt": "Into the Planet's Flesh Act IV gameplay showing the massive colony under a crimson sky with Flesh Bomb ready prompt and full hotbar"
+    },
+    {
+      "src": "/images/playtest/10_full_act5_sovereign_accord.png",
+      "caption": "Act V — Sovereign Accord Endgame Colony",
+      "alt": "Into the Planet's Flesh Act V endgame gameplay showing the towering core structure and mature late-game colony"
+    }
+  ]
+}
