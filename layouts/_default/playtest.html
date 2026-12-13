@@ -6,7 +6,7 @@
     <div class="playtest-status-bar" role="status" aria-label="Playtest schedule and build target">
       <span class="playtest-badge playtest-badge--live">PRE-LAUNCH PLAYTEST</span>
       <span class="playtest-status-meta">{{ $p.window_full }}</span>
-      <span class="playtest-status-sep" aria-hidden="true">·</span>
+      <span class="playtest-status-sep" aria-hidden="true">|</span>
       <span class="playtest-status-meta">Steam AppID {{ $p.steam_app_id }} (<code>{{ $p.steam_branch }}</code>)</span>
     </div>
 
@@ -18,9 +18,9 @@
         height="88"
         alt="{{ $p.game_name }} game icon">
       <div>
-        <h1 class="site-heading playtest-hero__title">{{ $p.game_name }} — Pre-Launch Playtest <span class="playtest-hero__dates">({{ $p.window_short }})</span></h1>
+        <h1 class="site-heading playtest-hero__title">{{ $p.game_name }}: Pre-Launch Playtest <span class="playtest-hero__dates">({{ $p.window_short }})</span></h1>
         <p class="playtest-hero__lead">
-          Play the complete 5-Act <strong>{{ $p.edition_label }}</strong> campaign ahead of the <strong>{{ $p.launch_date }}</strong> Steam launch — from Act I colony growth through Mining/Refinery Industry, Settlement Diplomacy &amp; Guillotine, 5×5 Relic Pavilion crafting, Portal Away-Squads, Dual Endings, and NG+.
+          Come break the full 5-Act <strong>{{ $p.edition_label }}</strong> build before our <strong>{{ $p.launch_date }}</strong> Steam launch. Play through Mining &amp; Refinery Industry, Settlement Diplomacy &amp; Guillotine, 5x5 Relic Pavilion crafting, Portal Away-Squads, Dual Endings, and NG+, then keep permanent First Brood cosmetics forever when 1.0 ships.
         </p>
       </div>
     </div>
@@ -31,52 +31,66 @@
 
     <div class="playtest-hero__actions">
       <a class="retro-btn playtest-btn--primary" href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">
-        1. Join Discord &amp; Unlock {{ $p.discord_role }}
+        1. Claim Key in Discord ({{ $p.discord_claim_channel }})
       </a>
-      <a class="retro-btn retro-btn-outline" href="#step-2">
-        2. Request Steam Beta Key
+      <a class="retro-btn retro-btn-outline" href="#perks">
+        2. See First Brood Perks
       </a>
       <a class="playtest-text-link" href="{{ $p.steam_url }}" target="_blank" rel="noopener">
         Steam Page ({{ $p.steam_app_id }}) ↗
       </a>
     </div>
 
-    <section class="playtest-rewards" aria-labelledby="rewards-heading">
-      <h2 id="rewards-heading" class="playtest-rewards__title">Permanent Tester Rewards</h2>
+    <!-- PERMANENT FIRST BROOD PLAYTESTER PERKS + REAL-ASSET INFOGRAPHIC -->
+    <section class="playtest-rewards" id="perks" aria-labelledby="rewards-heading">
+      <div class="playtest-rewards__head">
+        <h2 id="rewards-heading" class="playtest-rewards__title">Permanent First Brood Playtester Perks (Free)</h2>
+        <p class="playtest-rewards__sub">Launch the playtest build once to lock these to your <code>SteamID64</code> forever. Zero gameplay advantage, 100% cosmetic thank-you gifts.</p>
+      </div>
+
+      <figure class="playtest-infographic">
+        <a href="{{ $p.perks_infographic.src }}" target="_blank" rel="noopener">
+          <img
+            src="{{ $p.perks_infographic.src }}"
+            width="{{ $p.perks_infographic.width }}"
+            height="{{ $p.perks_infographic.height }}"
+            alt="{{ $p.perks_infographic.alt }}">
+        </a>
+        <figcaption>{{ $p.perks_infographic.caption }}</figcaption>
+      </figure>
+
       <div class="playtest-rewards__grid">
+        {{ range $p.first_brood_perks }}
         <div class="playtest-reward-item">
-          <span class="playtest-role-chip">{{ $p.discord_role }}</span>
-          <p><strong>Permanent legacy Discord role</strong> kept after launch for every tester who submits feedback or bug reports.</p>
+          <span class="playtest-role-chip">{{ .chip }}</span>
+          <p><strong>{{ .title }}:</strong> {{ .detail }}</p>
         </div>
-        <div class="playtest-reward-item">
-          <span class="playtest-role-chip">1.0 CREDITS</span>
-          <p><strong>Optional 1.0 Credits listing</strong> — opt in with your preferred name or handle when requesting access or inside Discord.</p>
-        </div>
+        {{ end }}
       </div>
     </section>
   </header>
 
-  <!-- 2. KLETKA-STYLE 3-STEP VISUAL FUNNEL -->
+  <!-- 2. 3-STEP VISUAL FUNNEL -->
   <section class="playtest-funnel" aria-labelledby="funnel-heading">
     <div class="playtest-section-head">
       <h2 id="funnel-heading">How to Join in 3 Steps</h2>
-      <p>Dead-simple access flow for the <code>{{ $p.steam_branch }}</code> branch on Steam (Windows, macOS &amp; Steam Deck).</p>
+      <p>Automated 1-click key claim in Discord for the private <code>{{ $p.steam_branch }}</code> branch on Steam (Windows, macOS &amp; Steam Deck).</p>
     </div>
 
-    <!-- STEP 1: DISCORD ROLE -->
+    <!-- STEP 1: AUTOMATED DISCORD KEY CLAIM -->
     <section class="playtest-step" id="step-1" aria-labelledby="step-1-heading">
       <div class="playtest-step__header">
         <span class="playtest-step__num" aria-hidden="true">STEP 01</span>
         <div>
-          <h3 id="step-1-heading">Unlock the <code>{{ $p.discord_role }}</code> Role on Discord</h3>
-          <p class="playtest-step__sub">All branch passwords, hotfix notes, and bug triage live inside the private <strong>{{ $p.discord_zone_name }}</strong>.</p>
+          <h3 id="step-1-heading">Claim Your Key Automatically in <code>{{ $p.discord_claim_channel }}</code></h3>
+          <p class="playtest-step__sub">No waiting around for manual DMs. Our bot hands out keys 1-per-tester and unlocks the private <strong>{{ $p.discord_zone_name }}</strong> right away.</p>
         </div>
       </div>
 
       <ol class="playtest-inline-steps">
-        <li>Join the official <strong>{{ $p.game_name }}</strong> Discord server using the button below.</li>
-        <li>Open <code>{{ $p.discord_roles_channel }}</code> and click the <strong><code>{{ $p.discord_role }}</code></strong> role button or reaction.</li>
-        <li>The hidden <strong>{{ $p.discord_zone_name }}</strong> category unlocks immediately.</li>
+        <li>Join the official <strong>{{ $p.game_name }}</strong> Discord server with the button below.</li>
+        <li>Open <code>{{ $p.discord_claim_channel }}</code> and click <strong>Claim Playtest Key</strong> (or run <code>{{ $p.discord_claim_command }}</code>).</li>
+        <li>Accounts at least 7 days old automatically receive the <code>{{ $p.discord_role }}</code> role, unlock <strong>{{ $p.discord_zone_name }}</strong>, and get a unique Steam Beta key via DM (or a private in-channel message if your DMs are closed).</li>
       </ol>
 
       <div class="playtest-channels" aria-label="Unlocked PLAYTEST ZONE channels">
@@ -88,117 +102,28 @@
         {{ end }}
       </div>
 
-      <!-- Configurable Discord invite URL lives in data/playtest.json -> discord_invite_url -->
       <div class="playtest-step__cta">
         <a class="retro-btn playtest-btn--primary" href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">
-          Join ITPF Discord &amp; Open {{ $p.discord_roles_channel }} ↗
+          Join Discord &amp; Open {{ $p.discord_claim_channel }} ↗
         </a>
         <span class="playtest-step__hint">Invite: <code>{{ $p.discord_invite_url }}</code></span>
       </div>
     </section>
 
-    <!-- STEP 2: STEAM BETA KEY + PRIVATE BRANCH -->
+    <!-- STEP 2: ACTIVATE ON STEAM + OPTIONAL EMAIL FALLBACK -->
     <section class="playtest-step" id="step-2" aria-labelledby="step-2-heading">
       <div class="playtest-step__header">
         <span class="playtest-step__num" aria-hidden="true">STEP 02</span>
         <div>
-          <h3 id="step-2-heading">Access the Private <code>{{ $p.steam_branch }}</code> Branch on Steam (AppID {{ $p.steam_app_id }})</h3>
+          <h3 id="step-2-heading">Activate the Private <code>{{ $p.steam_branch }}</code> Branch on Steam (AppID {{ $p.steam_app_id }})</h3>
           <p class="playtest-step__sub">
-            Because FULL (<code>{{ $p.steam_app_id }}</code>) is unreleased until {{ $p.launch_date }}, playtesters receive a <strong>revocable Steam Beta key</strong> plus the private <code>{{ $p.steam_branch }}</code> branch password.
+            Redeem your revocable Steam Release State Override key, switch to the <code>{{ $p.steam_branch }}</code> branch, and launch once to tie First Brood perks to your <code>SteamID64</code>.
           </p>
         </div>
       </div>
 
-      <div id="playtest-submitted-banner" class="playtest-alert playtest-alert--success" role="status" hidden>
-        <strong>Request received!</strong> Watch your email or Discord DMs for your revocable Steam Beta key, and make sure you have clicked <code>{{ $p.discord_role }}</code> in <code>{{ $p.discord_roles_channel }}</code> so you can read <code>#playtest-start-here</code>.
-      </div>
-
-      <!--
-        PLAYTEST SIGNUP ENDPOINT CONFIG:
-        Currently wired to the repo's existing FormSubmit endpoint via data/playtest.json (form_config.action).
-        To swap to a dedicated playtest intake webhook/Formspree/worker later, edit data/playtest.json -> form_config.action.
-      -->
-      <div class="playtest-form-box">
-        <div class="playtest-form-box__head">
-          <span class="mx-font">&gt; REQUEST_BETA_KEY://APP_{{ $p.steam_app_id }}</span>
-          <span class="playtest-form-box__meta">Keys sent in batches starting {{ $p.window_short }}</span>
-        </div>
-
-        <form class="playtest-form" action="{{ $p.form_config.action }}" method="POST">
-          <input type="hidden" name="_subject" value="{{ $p.form_config.subject }}">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="{{ .Permalink }}?requested=1#step-2">
-          <input type="hidden" name="playtest_window" value="{{ $p.window_full }}">
-          <input type="hidden" name="steam_app_id" value="{{ $p.steam_app_id }}">
-          <div hidden aria-hidden="true">
-            <label for="pt-honey">Leave blank</label>
-            <input id="pt-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="playtest-form__grid">
-            <div class="playtest-field">
-              <label for="pt-email">Email <span class="playtest-req" aria-hidden="true">*</span></label>
-              <input id="pt-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-            </div>
-
-            <div class="playtest-field">
-              <label for="pt-discord">Discord Handle <span class="playtest-req" aria-hidden="true">*</span></label>
-              <input id="pt-discord" name="discord_handle" type="text" placeholder="username (e.g. chugget)" autocomplete="username" required>
-            </div>
-          </div>
-
-          <div class="playtest-form__grid">
-            <fieldset class="playtest-fieldset">
-              <legend>Primary OS / Hardware <span class="playtest-req" aria-hidden="true">*</span></legend>
-              <div class="playtest-choice-row">
-                <label class="playtest-choice">
-                  <input type="radio" name="os" value="Windows" required checked>
-                  <span>Windows</span>
-                </label>
-                <label class="playtest-choice">
-                  <input type="radio" name="os" value="macOS">
-                  <span>macOS</span>
-                </label>
-                <label class="playtest-choice">
-                  <input type="radio" name="os" value="Steam Deck">
-                  <span>Steam Deck</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div class="playtest-field">
-              <label for="pt-demo">Played the Steam Demo? <span class="playtest-req" aria-hidden="true">*</span></label>
-              <select id="pt-demo" name="played_demo" required>
-                <option value="Yes — I have a Demo save to import">Yes — I have a Demo save to import</option>
-                <option value="Yes — played the Demo before">Yes — played the Demo before</option>
-                <option value="No — jumping straight into FULL 1.0">No — jumping straight into FULL 1.0</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="playtest-field">
-            <label for="pt-credits">Optional 1.0 Credits Name (leave blank to opt out)</label>
-            <input id="pt-credits" name="credits_name" type="text" placeholder="Name or handle to list in 1.0 Credits (optional)">
-          </div>
-
-          <div class="playtest-consent">
-            <input id="pt-consent" name="consent" type="checkbox" value="agreed" required>
-            <label for="pt-consent">
-              I agree to have this request sent via FormSubmit so Byteden Games can deliver a Steam Beta key and coordinate playtest feedback (<a href="/privacy/">privacy policy</a>).
-            </label>
-          </div>
-
-          <div class="playtest-form__actions">
-            <button type="submit" class="retro-btn playtest-btn--primary">[Request Steam Beta Key]</button>
-            <p class="playtest-form__fallback">
-              Prefer Discord only? Unlock <code>{{ $p.discord_role }}</code> in <a href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">Discord</a> and drop your OS in <code>#playtest-start-here</code>.
-            </p>
-          </div>
-        </form>
-      </div>
-
       <div class="playtest-steam-guide" aria-labelledby="steam-steps-heading">
-        <h4 id="steam-steps-heading" class="playtest-steam-guide__title">Once you have your key &amp; password (4 quick Steam steps)</h4>
+        <h4 id="steam-steps-heading" class="playtest-steam-guide__title">4 Quick Steps from Claim to Launch</h4>
         <ol class="playtest-steam-steps">
           {{ range $i, $step := $p.steam_steps }}
           <li>
@@ -211,6 +136,86 @@
           {{ end }}
         </ol>
       </div>
+
+      <div id="playtest-submitted-banner" class="playtest-alert playtest-alert--success" role="status" hidden>
+        <strong>Fallback request received!</strong> Watch your email for a Steam Beta key batch. For instant automated key delivery, click <strong>Claim Playtest Key</strong> in Discord <code>{{ $p.discord_claim_channel }}</code>.
+      </div>
+
+      <!-- Optional fallback form for testers without Discord -->
+      <details class="playtest-fallback-box">
+        <summary class="playtest-fallback-box__summary">
+          <span class="mx-font">&gt; NO_DISCORD_FALLBACK://EMAIL_REQUEST</span>
+          <span>Prefer email instead of Discord? Expand fallback form</span>
+        </summary>
+        <div class="playtest-form-box playtest-form-box--nested">
+          <form class="playtest-form" action="{{ $p.form_config.action }}" method="POST">
+            <input type="hidden" name="_subject" value="{{ $p.form_config.subject }}">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="{{ .Permalink }}?requested=1#step-2">
+            <input type="hidden" name="playtest_window" value="{{ $p.window_full }}">
+            <input type="hidden" name="steam_app_id" value="{{ $p.steam_app_id }}">
+            <div hidden aria-hidden="true">
+              <label for="pt-honey">Leave blank</label>
+              <input id="pt-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="playtest-form__grid">
+              <div class="playtest-field">
+                <label for="pt-email">Email <span class="playtest-req" aria-hidden="true">*</span></label>
+                <input id="pt-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+              </div>
+
+              <div class="playtest-field">
+                <label for="pt-discord">Discord Handle (optional)</label>
+                <input id="pt-discord" name="discord_handle" type="text" placeholder="username (optional)" autocomplete="username">
+              </div>
+            </div>
+
+            <div class="playtest-form__grid">
+              <fieldset class="playtest-fieldset">
+                <legend>Primary OS / Hardware <span class="playtest-req" aria-hidden="true">*</span></legend>
+                <div class="playtest-choice-row">
+                  <label class="playtest-choice">
+                    <input type="radio" name="os" value="Windows" required checked>
+                    <span>Windows</span>
+                  </label>
+                  <label class="playtest-choice">
+                    <input type="radio" name="os" value="macOS">
+                    <span>macOS</span>
+                  </label>
+                  <label class="playtest-choice">
+                    <input type="radio" name="os" value="Steam Deck">
+                    <span>Steam Deck</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="playtest-field">
+                <label for="pt-demo">Played the Steam Demo? <span class="playtest-req" aria-hidden="true">*</span></label>
+                <select id="pt-demo" name="played_demo" required>
+                  <option value="Yes, I have a Demo save to import">Yes, I have a Demo save to import</option>
+                  <option value="Yes, played the Demo before">Yes, played the Demo before</option>
+                  <option value="No, jumping straight into FULL 1.0">No, jumping straight into FULL 1.0</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="playtest-consent">
+              <input id="pt-consent" name="consent" type="checkbox" value="agreed" required>
+              <label for="pt-consent">
+                I agree to have this fallback request sent via FormSubmit so Byteden Games can email a Steam Beta key (<a href="/privacy/">privacy policy</a>).
+              </label>
+            </div>
+
+            <div class="playtest-form__actions">
+              <button type="submit" class="retro-btn playtest-btn--primary">[Request Fallback Key by Email]</button>
+              <p class="playtest-form__fallback">
+                Fastest path: click <strong>Claim Playtest Key</strong> in <a href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">Discord <code>{{ $p.discord_claim_channel }}</code></a>.
+              </p>
+            </div>
+          </form>
+        </div>
+      </details>
     </section>
 
     <!-- STEP 3: PLAY & REPORT FEEDBACK -->
@@ -218,26 +223,26 @@
       <div class="playtest-step__header">
         <span class="playtest-step__num" aria-hidden="true">STEP 03</span>
         <div>
-          <h3 id="step-3-heading">Play &amp; Report Feedback</h3>
-          <p class="playtest-step__sub">Even a 2-sentence note or one bug report helps sharpen 1.0 — and earns your permanent <code>{{ $p.discord_role }}</code> role.</p>
+          <h3 id="step-3-heading">Play &amp; Report What Breaks</h3>
+          <p class="playtest-step__sub">Even a quick two-line note or a weird screenshot helps tighten 1.0 before launch day.</p>
         </div>
       </div>
 
       <div class="playtest-report-grid">
         <div class="playtest-report-card">
           <h4>In-Game <code>Report a Bug</code> Button</h4>
-          <p>Click <strong>Report a Bug</strong> right on the in-game toolbar. It automatically attaches a <strong>redacted save state</strong> and build info for fast triage — no manual file hunting.</p>
+          <p>Click <strong>Report a Bug</strong> right on the in-game toolbar. It automatically attaches a <strong>redacted save state</strong> and build info so you never have to hunt for log files.</p>
         </div>
         <div class="playtest-report-card">
           <h4>Discord <code>#playtest-bugs</code> Forum</h4>
-          <p>Post screenshots, crash notes, or balance threads in <code>#playtest-bugs</code> or <code>#playtest-balance</code>. Tag hard blockers with <code>[BLOCKER]</code> and feel/pacing notes with <code>[POLISH]</code>.</p>
+          <p>Drop screenshots, crash notes, or balance thoughts in <code>#playtest-bugs</code> or <code>#playtest-balance</code>. Tag hard blockers with <code>[BLOCKER]</code> and pacing notes with <code>[POLISH]</code>.</p>
         </div>
       </div>
 
       <div class="playtest-checklist" aria-labelledby="checklist-heading">
         <div class="playtest-checklist__head">
           <h4 id="checklist-heading">Playtest Focus Checklist</h4>
-          <span>Click any area to expand what we're watching closely</span>
+          <span>Click any area to expand what we are watching closely</span>
         </div>
 
         {{ range $p.focus_checklist }}
@@ -256,17 +261,37 @@
       <section class="playtest-spoiler-note" aria-labelledby="spoiler-heading">
         <h4 id="spoiler-heading">Spoiler Etiquette</h4>
         <p>
-          Please keep <strong>Act III–V twists, late-game reveals, and Dual Ending spoilers</strong> (<code>Sovereign Accord</code> / <code>Tainted Flood</code>) strictly inside the private <strong>{{ $p.discord_zone_name }}</strong> channels so everyone waiting for {{ $p.launch_date }} gets to discover them fresh.
+          Please keep <strong>Act III-V twists, late-game reveals, and Dual Ending spoilers</strong> (<code>Sovereign Accord</code> / <code>Tainted Flood</code>) strictly inside the private <strong>{{ $p.discord_zone_name }}</strong> channels so players waiting for {{ $p.launch_date }} can discover them fresh.
         </p>
       </section>
     </section>
   </section>
 
-  <!-- 3. REAL GAMEPLAY SCREENSHOT STRIP -->
+  <!-- 3. FAQ -->
+  <section class="playtest-faq" aria-labelledby="faq-heading">
+    <div class="playtest-section-head">
+      <h2 id="faq-heading">Playtest FAQ</h2>
+      <p>Quick answers on beta keys, permanent First Brood perks, and launch-day carryover.</p>
+    </div>
+
+    <div class="playtest-faq__list">
+      {{ range $p.faq }}
+      <details class="playtest-accordion" open>
+        <summary>
+          <span class="playtest-accordion__badge">FAQ</span>
+          <span class="playtest-accordion__title">{{ .q }}</span>
+        </summary>
+        <p class="playtest-faq__answer">{{ .a }}</p>
+      </details>
+      {{ end }}
+    </div>
+  </section>
+
+  <!-- 4. REAL GAMEPLAY SCREENSHOT STRIP -->
   <section class="playtest-gallery" aria-labelledby="gallery-heading">
     <div class="playtest-section-head">
       <h2 id="gallery-heading">Inside FULL 1.0 (Real Gameplay Captures)</h2>
-      <p>Unedited 1920×1080 captures from Acts II–V of the playtest build. Click any frame to inspect full-size.</p>
+      <p>Unedited 1920x1080 captures from Acts II-V of the playtest build. Click any frame to inspect full-size.</p>
     </div>
 
     <div class="playtest-shots">
@@ -281,12 +306,12 @@
     </div>
   </section>
 
-  <!-- 4. BOTTOM ACTION STRIP -->
+  <!-- 5. BOTTOM ACTION STRIP -->
   <footer class="playtest-footer-cta">
-    <p>Want to warm up before {{ $p.window_short }}? Your Demo progress carries directly into FULL 1.0.</p>
+    <p>Want to warm up before {{ $p.window_short }}? Your Demo progress carries straight into FULL 1.0.</p>
     <div class="playtest-hero__actions">
       <a class="retro-btn playtest-btn--primary" href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">
-        Join Discord ({{ $p.discord_role }})
+        Claim Key in Discord ({{ $p.discord_claim_channel }})
       </a>
       <a class="retro-btn retro-btn-outline" href="{{ $p.demo_url }}" target="_blank" rel="noopener">
         Play Steam Demo ({{ $p.demo_app_id }})
