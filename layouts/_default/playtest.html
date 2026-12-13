@@ -45,7 +45,7 @@
     <section class="playtest-rewards" id="perks" aria-labelledby="rewards-heading">
       <div class="playtest-rewards__head">
         <h2 id="rewards-heading" class="playtest-rewards__title">Permanent First Brood Playtester Perks (Free)</h2>
-        <p class="playtest-rewards__sub">Launch the playtest build once to lock these to your <code>SteamID64</code> forever. Zero gameplay advantage, 100% cosmetic thank-you gifts.</p>
+        <p class="playtest-rewards__sub">Launch the playtest build online on Steam at least once during the playtest window to lock these to your <code>SteamID64</code> forever (or ask a Discord admin for an offline <code>/claim-playtester</code> grant). Zero gameplay advantage, 100% cosmetic thank-you gifts.</p>
       </div>
 
       <figure class="playtest-infographic">
@@ -83,14 +83,14 @@
         <span class="playtest-step__num" aria-hidden="true">STEP 01</span>
         <div>
           <h3 id="step-1-heading">Claim Your Key Automatically in <code>{{ $p.discord_claim_channel }}</code></h3>
-          <p class="playtest-step__sub">No waiting around for manual DMs. Our bot hands out keys 1-per-tester and unlocks the private <strong>{{ $p.discord_zone_name }}</strong> right away.</p>
+          <p class="playtest-step__sub">Our bot hands out 1 key per Discord account while the current wave has stock, adds you to the waitlist if a wave runs out, and unlocks the private <strong>{{ $p.discord_zone_name }}</strong>.</p>
         </div>
       </div>
 
       <ol class="playtest-inline-steps">
         <li>Join the official <strong>{{ $p.game_name }}</strong> Discord server with the button below.</li>
         <li>Open <code>{{ $p.discord_claim_channel }}</code> and click <strong>Claim Playtest Key</strong> (or run <code>{{ $p.discord_claim_command }}</code>).</li>
-        <li>Accounts at least 7 days old automatically receive the <code>{{ $p.discord_role }}</code> role, unlock <strong>{{ $p.discord_zone_name }}</strong>, and get a unique Steam Beta key via DM (or a private in-channel message if your DMs are closed).</li>
+        <li>Accounts at least 7 days old receive a unique Steam Beta key via DM (or a private in-channel message if your DMs are closed) and the Discord-only <code>{{ $p.discord_role }}</code> role unlocking <strong>{{ $p.discord_zone_name }}</strong> while wave stock is open. If a wave runs out, the bot puts you on the waitlist for the next batch.</li>
       </ol>
 
       <div class="playtest-channels" aria-label="Unlocked PLAYTEST ZONE channels">
@@ -117,7 +117,7 @@
         <div>
           <h3 id="step-2-heading">Activate the Private <code>{{ $p.steam_branch }}</code> Branch on Steam (AppID {{ $p.steam_app_id }})</h3>
           <p class="playtest-step__sub">
-            Redeem your revocable Steam Release State Override key, switch to the <code>{{ $p.steam_branch }}</code> branch, and launch once to tie First Brood perks to your <code>SteamID64</code>.
+            Redeem your revocable Steam Release State Override key, switch to the <code>{{ $p.steam_branch }}</code> branch (using the pinned password in <code>{{ $p.discord_claim_channel }}</code> or your fallback email if prompted), and launch online on Steam at least once during the playtest window to tie First Brood perks to your <code>SteamID64</code>.
           </p>
         </div>
       </div>
@@ -138,7 +138,7 @@
       </div>
 
       <div id="playtest-submitted-banner" class="playtest-alert playtest-alert--success" role="status" hidden>
-        <strong>Fallback request received!</strong> Watch your email for a Steam Beta key batch. For instant automated key delivery, click <strong>Claim Playtest Key</strong> in Discord <code>{{ $p.discord_claim_channel }}</code>.
+        <strong>Fallback request received!</strong> Watch your email for a Steam Beta key batch and branch instructions. If you use Discord, claiming in <code>{{ $p.discord_claim_channel }}</code> is usually faster while wave stock is available.
       </div>
 
       <!-- Optional fallback form for testers without Discord -->
@@ -210,7 +210,7 @@
             <div class="playtest-form__actions">
               <button type="submit" class="retro-btn playtest-btn--primary">[Request Fallback Key by Email]</button>
               <p class="playtest-form__fallback">
-                Fastest path: click <strong>Claim Playtest Key</strong> in <a href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">Discord <code>{{ $p.discord_claim_channel }}</code></a>.
+                Using Discord? Click <strong>Claim Playtest Key</strong> in <a href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">Discord <code>{{ $p.discord_claim_channel }}</code></a> while wave stock is open (the <code>{{ $p.discord_role }}</code> role is granted in Discord only).
               </p>
             </div>
           </form>

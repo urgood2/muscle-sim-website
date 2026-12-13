@@ -20,7 +20,7 @@
     "width": 1280,
     "height": 760,
     "alt": "First Brood Playtester Perks infographic showing the crowned Bone Pen badge, custom 3-eyed Playtester cursor with hover speed overlay and 8 color palettes, and permanent First Brood Credits and Discord role",
-    "caption": "Every perk above unlocks for free just by launching the 1.0 playtest build once. Click to inspect full-size."
+    "caption": "Launch the 1.0 playtest build online on Steam at least once during the playtest window to unlock every perk above for free. Click to inspect full-size."
   },
   "first_brood_perks": [
     {
@@ -41,13 +41,13 @@
     {
       "chip": "STEAMID64 UNLOCK",
       "title": "Kept Forever at Launch + Discord Role",
-      "detail": "Launching the beta build registers your SteamID64 automatically so every First Brood perk unlocks forever when 1.0 launches on Feb 18, 2027, alongside your permanent @First Brood Playtester Discord role."
+      "detail": "Launch the beta build online on Steam at least once during the playtest window so your SteamID64 registers permanently for 1.0 launch on Feb 18, 2027 (or ask a Discord admin for an offline /claim-playtester grant). Claiming in Discord also grants the permanent @First Brood Playtester Discord role."
     }
   ],
   "discord_channels": [
     {
       "name": "#playtest-start-here",
-      "purpose": "Click 'Claim Playtest Key' (or run /playtest) for an instant Steam Beta key and private branch password"
+      "purpose": "Click 'Claim Playtest Key' (or run /playtest) while current wave stock is open, join the waitlist if a wave runs out, and read the pinned beta password and build notes"
     },
     {
       "name": "#playtest-chat",
@@ -79,7 +79,7 @@
   "steam_steps": [
     {
       "title": "Claim your key in Discord",
-      "detail": "Open #playtest-start-here and click 'Claim Playtest Key' (or run /playtest). The bot checks that your Discord account is at least 7 days old, assigns @First Brood Playtester, and DMs your unique Steam key right away (or shows it privately if your DMs are closed)."
+      "detail": "Open #playtest-start-here and click 'Claim Playtest Key' (or run /playtest). Accounts at least 7 days old get 1 unique Steam key via DM (or a private in-channel message if DMs are closed) plus the @First Brood Playtester role while wave stock is open. If a wave runs out, the bot puts you on the waitlist for the next batch."
     },
     {
       "title": "Activate on Steam (AppID 4724190)",
@@ -87,11 +87,11 @@
     },
     {
       "title": "Switch to the private beta branch",
-      "detail": "Right-click Into the Planet's Flesh in your Steam Library, open Properties -> Betas, paste the branch password from your bot message or #playtest-start-here, click Check Code, and pick beta."
+      "detail": "Right-click Into the Planet's Flesh in your Steam Library, open Properties -> Betas, enter the beta branch password pinned in #playtest-start-here (or included in your fallback email) if prompted, click Check Code, and pick beta."
     },
     {
-      "title": "Launch once to lock in your perks",
-      "detail": "Download and hit Play. Launching the beta registers your SteamID64 automatically for all First Brood perks, and if you played the Demo (AppID 4797850), you can import your Demo save right at startup."
+      "title": "Launch online once to lock in your perks",
+      "detail": "Download and hit Play while online on Steam at least once during the playtest window so your SteamID64 registers permanently for First Brood perks (or ask a Discord admin to run /claim-playtester if you only played offline). If you played the Demo (AppID 4797850), you can import your Demo save right at startup."
     }
   ],
   "focus_checklist": [
@@ -152,16 +152,16 @@
   ],
   "faq": [
     {
-      "q": "Does the Steam Beta key expire after Jan 5?",
-      "a": "Yes. Because Into the Planet's Flesh is unreleased until Feb 18, 2027, playtest keys are revocable Steam Release State Override keys that end when the playtest closes."
+      "q": "Does the Steam Beta key stop working after Jan 5?",
+      "a": "Yes. Because Into the Planet's Flesh is unreleased until Feb 18, 2027, playtest keys are revocable Steam Release State Override keys that we manually revoke in Steamworks after the playtest closes on Jan 5, 2027."
     },
     {
       "q": "Do I keep my First Brood perks when I buy 1.0 at launch?",
-      "a": "Yes, forever. Launching the beta build once registers your SteamID64 automatically, and your Bone Pen badge, Playtester cursor + 8 palettes, and Credits opt-in unlock automatically in the full retail release (plus offline Steam Cloud backup)."
+      "a": "Yes, forever. Launch the beta build online on Steam at least once during the playtest window so your SteamID64 registers permanently (or ask a Discord admin to run /claim-playtester if you only played offline). Your Bone Pen badge, Playtester cursor + 8 palettes, and Credits opt-in unlock automatically in the full retail release with an offline Steam Cloud receipt backup."
     },
     {
-      "q": "What if my Discord DMs are turned off when I claim a key?",
-      "a": "No problem. If the bot cannot DM you, it immediately shows your unique Steam key and branch instructions in a private message that only you can see right inside #playtest-start-here."
+      "q": "What if my Discord DMs are turned off or a key wave runs out?",
+      "a": "If your DMs are closed, the bot shows your unique Steam key and 3-step install instructions in a private message only you can see inside #playtest-start-here. If all keys in the current wave are claimed, the bot adds your Discord account to the waitlist for the next batch."
     },
     {
       "q": "Can I also stack the optional Supporter Pack ($1.99 DLC) at launch?",
