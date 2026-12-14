@@ -8,7 +8,7 @@
     </div>
     <h1 class="pt-title">{{ $p.game_name }}: Pre-Launch Playtest</h1>
     <p class="pt-lead">
-      Help test the full 5-Act game before our {{ $p.launch_date }} Steam launch. Play at your own pace on Windows, macOS, or Steam Deck, and keep permanent First Brood thank-you perks when 1.0 ships.
+      Help test the full 5-Act game before our {{ $p.launch_date }} Steam launch. The playtest runs {{ $p.window_full }} on Windows, macOS, and Steam Deck, and playtesters keep permanent cosmetic thank-you perks when 1.0 ships.
     </p>
     <div class="pt-actions">
       <a class="pt-btn" href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">
@@ -24,19 +24,19 @@
     <h2 id="join-heading">How to Join</h2>
     <ol class="pt-steps">
       <li>Join our <a href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">Discord server</a>, open <code>{{ $p.discord_claim_channel }}</code>, and click <strong>Claim Playtest Key</strong> (or type <code>{{ $p.discord_claim_command }}</code>).</li>
-      <li>Redeem your key on Steam under <strong>Games &rarr; Activate a Product on Steam</strong> and download the playtest build.</li>
-      <li>Launch it online once before Jan 5 to keep your First Brood thank-you perks at 1.0 launch ({{ $p.launch_date }}).</li>
+      <li>Redeem your Steam Playtest key in Steam under <strong>Games &rarr; Activate a Product on Steam</strong>, then install <strong>{{ $p.game_name }} Playtest</strong> from your Library.</li>
+      <li>Launch the playtest online at least once before it closes so your playtester thank-you perks carry over to the 1.0 launch on {{ $p.launch_date }}.</li>
     </ol>
     <p class="pt-note">
-      Played the Steam Demo? The game will offer to import your Demo save when you boot it up.
+      If you played the Steam Demo, the game will offer to import your Demo save when you boot it up.
     </p>
 
     <div id="playtest-submitted-banner" class="pt-alert" role="status" hidden>
-      Request received! Watch your inbox for a Steam Playtest key. If you use Discord, claiming in <code>{{ $p.discord_claim_channel }}</code> is instant while a wave is open.
+      Request received. Watch your inbox for a Steam Playtest key. If you use Discord, claiming in <code>{{ $p.discord_claim_channel }}</code> is instant while a wave is open.
     </div>
 
     <details class="pt-fallback">
-      <summary>Don't use Discord? Request a key by email instead</summary>
+      <summary>Request a key by email if you do not use Discord</summary>
       <form class="pt-form" action="{{ $p.form_config.action }}" method="POST">
         <input type="hidden" name="_subject" value="{{ $p.form_config.subject }}">
         <input type="hidden" name="_template" value="table">
@@ -69,9 +69,9 @@
 
   <section class="pt-section" id="perks" aria-labelledby="perks-heading">
     <h2 id="perks-heading">Thank-You Perks</h2>
-    <p>Launch the playtest online once before Jan 5 to keep these free cosmetic thank-you gifts forever (played offline only? Just ping a mod in Discord).</p>
+    <p>Launch the playtest online once during the playtest window to keep these free cosmetic thank-you gifts forever. If you only played offline, message a mod in Discord so we can add your account manually.</p>
     <figure class="pt-showcase">
-      <a href="{{ $p.perks_infographic.src }}" target="_blank" rel="noopener">
+      <a href="{{ $p.perks_infographic.src }}" target="_blank" rel="noopener" data-lightbox-src="{{ $p.perks_infographic.src }}" data-lightbox-alt="{{ $p.perks_infographic.alt }}">
         <img
           src="{{ $p.perks_infographic.src }}"
           width="{{ $p.perks_infographic.width }}"
@@ -88,18 +88,40 @@
 
   <section class="pt-section" id="play" aria-labelledby="play-heading">
     <h2 id="play-heading">Play &amp; Report</h2>
-    <p>Play however you like. If you want a few things to try out:</p>
+    <p>Play however you like. Here are a few areas you can try out:</p>
     <ul class="pt-list">
       {{ range $p.try_ideas }}
       <li>{{ . }}</li>
       {{ end }}
     </ul>
     <p class="pt-report-line">
-      Spot a bug or feel a dull stretch? Drop it in Discord or hit the in-game feedback button.
+      If you run into a bug or hit a dull stretch, drop a note in Discord or use the in-game feedback button.
     </p>
     <p class="pt-note">
       Please keep late-game and ending spoilers inside the private Playtest Zone channels on Discord so launch-day players can go in fresh.
     </p>
+  </section>
+
+  <section class="pt-section" id="screenshots" aria-labelledby="shots-heading">
+    <h2 id="shots-heading">Screenshots</h2>
+    <div class="pt-gallery">
+      {{ range $i, $shot := $p.screenshots }}
+      <a
+        class="pt-shot{{ if eq $i 0 }} pt-shot--lead{{ end }}"
+        href="{{ $shot.src }}"
+        target="_blank"
+        rel="noopener"
+        data-lightbox-src="{{ $shot.src }}"
+        data-lightbox-alt="{{ $shot.alt }}">
+        <img
+          src="{{ $shot.src }}"
+          width="{{ $shot.width }}"
+          height="{{ $shot.height }}"
+          loading="lazy"
+          alt="{{ $shot.alt }}">
+      </a>
+      {{ end }}
+    </div>
   </section>
 
   <section class="pt-section" id="faq" aria-labelledby="faq-heading">
@@ -112,12 +134,15 @@
     </dl>
   </section>
 
-  <!-- Screenshots intentionally removed pending owner picks from screenshots.html -->
-
   <footer class="pt-footer">
     <a class="pt-link" href="/games/into-the-planets-flesh/">&larr; Back to {{ $p.game_name }}</a>
     <a class="pt-link" href="{{ $p.demo_url }}" target="_blank" rel="noopener">Try the Steam Demo</a>
   </footer>
+
+  <dialog id="pt-lightbox" class="pt-lightbox" aria-label="Full-size image viewer">
+    <button type="button" class="pt-lightbox__close" aria-label="Close image">Close</button>
+    <img id="pt-lightbox-img" src="" alt="">
+  </dialog>
 </article>
 <script>
 (() => {
@@ -126,6 +151,23 @@
     if (params.get('requested') === '1') {
       const banner = document.getElementById('playtest-submitted-banner');
       if (banner) banner.hidden = false;
+    }
+    const dialog = document.getElementById('pt-lightbox');
+    const lbImg = document.getElementById('pt-lightbox-img');
+    if (dialog && lbImg && typeof dialog.showModal === 'function') {
+      document.querySelectorAll('[data-lightbox-src]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          lbImg.src = link.getAttribute('data-lightbox-src') || '';
+          lbImg.alt = link.getAttribute('data-lightbox-alt') || '';
+          dialog.showModal();
+        });
+      });
+      dialog.querySelector('.pt-lightbox__close')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
     }
   } catch (_) {}
 })();

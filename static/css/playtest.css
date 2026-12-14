@@ -217,6 +217,75 @@ body main article.playtest-guide .pt-showcase img {
   height: auto;
   border-radius: 6px;
   background: #151319;
+  image-rendering: pixelated;
+}
+
+/* Clean 5-shot gallery: 1 full-width lead + 2x2 grid */
+body main article.playtest-guide .pt-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+body main article.playtest-guide .pt-shot {
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #151319;
+  text-decoration: none !important;
+}
+
+body main article.playtest-guide .pt-shot--lead {
+  grid-column: 1 / -1;
+}
+
+body main article.playtest-guide .pt-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.15s ease;
+}
+
+body main article.playtest-guide .pt-shot:hover img,
+body main article.playtest-guide .pt-shot:focus-visible img {
+  opacity: 0.92;
+}
+
+/* Native lightbox dialog */
+body main article.playtest-guide .pt-lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(94vw, 1280px);
+  max-height: 92vh;
+  overflow: visible;
+}
+
+body main article.playtest-guide .pt-lightbox::backdrop {
+  background: rgba(10, 8, 14, 0.86);
+}
+
+body main article.playtest-guide .pt-lightbox img {
+  display: block;
+  max-width: min(94vw, 1280px);
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  background: #151319;
+}
+
+body main article.playtest-guide .pt-lightbox__close {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  background: #1a1620;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 600 !important;
+  cursor: pointer;
 }
 
 /* Subtle email fallback disclosure */
@@ -326,5 +395,9 @@ body main article.playtest-guide .pt-footer {
 
   body main article.playtest-guide .pt-section {
     padding: 24px 0;
+  }
+
+  body main article.playtest-guide .pt-gallery {
+    grid-template-columns: 1fr;
   }
 }

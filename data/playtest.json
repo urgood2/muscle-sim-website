@@ -1,37 +1,32 @@
 {
   "game_name": "Into the Planet's Flesh",
-  "window_short": "Dec 16 - Jan 5",
-  "window_full": "Dec 16, 2026 - Jan 5, 2027",
+  "window_short": "Dec 16 - early Jan",
+  "window_full": "Dec 16, 2026 to early January 2027 (targeting Jan 5, end date may shift slightly)",
   "launch_date": "Feb 18, 2027",
   "steam_url": "https://store.steampowered.com/app/4724190/Into_the_Planets_Flesh/",
   "demo_url": "https://store.steampowered.com/app/4797850/",
   "discord_invite_url": "https://discord.gg/VexmsXSZkd",
-  "discord_role": "@First Brood Playtester",
+  "discord_role": "@Playtester",
   "discord_claim_channel": "#playtest-start-here",
   "discord_claim_command": "/playtest",
   "perks_infographic": {
     "src": "/images/playtest/playtester_perks_showcase.png",
-    "width": 1080,
-    "height": 456,
-    "alt": "First Brood Playtester perks showing the Bone Pen badge, Playtester cursor, hover speed overlay, and 8 cursor color palettes"
+    "width": 1120,
+    "height": 540,
+    "alt": "Playtester perks showing the Bone Pen Playtester Badge, Cursor with Eyeballs, Speed Overlay, 8 cursor color palettes, and 1.0 Credits Spot"
   },
-  "join_steps": [
-    "Join our Discord server, open #playtest-start-here, and click Claim Playtest Key (or type /playtest).",
-    "Redeem your Steam Playtest key in Steam under Games -> Activate a Product on Steam, then install the build.",
-    "Launch it online once before Jan 5 to keep your First Brood thank-you perks at 1.0 launch (Feb 18, 2027)."
-  ],
   "perks": [
     {
-      "label": "Bone Pen badge",
-      "detail": "A crowned First Brood mark stamped on every in-world inscription you leave."
+      "label": "Bone Pen Playtester Badge",
+      "detail": "Mark your bone pen messages as left by a playtester."
     },
     {
-      "label": "Playtester cursor + 8 color palettes",
-      "detail": "A 3-eyed cursor with hover speed overlay and 8 crisp color swaps in Settings."
+      "label": "Cursor with Eyeballs + 8 palettes",
+      "detail": "Custom cursor with eyeballs, hover speed overlay, and 8 crisp color palettes in Settings."
     },
     {
-      "label": "1.0 Credits + Discord role",
-      "detail": "An optional name or handle in the 1.0 Credits plus the permanent @First Brood Playtester Discord role."
+      "label": "1.0 Credits Spot + Discord role",
+      "detail": "Optional name or handle in the 1.0 Credits plus the permanent Playtester role on Discord."
     }
   ],
   "try_ideas": [
@@ -39,20 +34,48 @@
     "Dig into the mines and build out the refinery in Act II.",
     "Trade with or guillotine Nobles at the Settlement in Act III.",
     "Craft and upgrade relics on the 5x5 Pavilion workbench.",
-    "Test the War Brood waves, Adventure Portals, and the new late-game endings."
+    "Test the War Brood waves, Adventure Portals, and late-game endings."
+  ],
+  "screenshots": [
+    {
+      "src": "/images/playtest/shot_01_relic_equipment.png",
+      "width": 1280,
+      "height": 800,
+      "alt": "Relic Pavilion equipment grid and storage over a crimson colony"
+    },
+    {
+      "src": "/images/playtest/shot_02_portal_away_squads.png",
+      "width": 1280,
+      "height": 800,
+      "alt": "Adventure Portal away-squads and expeditions panel"
+    },
+    {
+      "src": "/images/playtest/shot_03_flesh_pylons.png",
+      "width": 1280,
+      "height": 800,
+      "alt": "Flesh Pylons, feeder tethers, and War Brood defenses"
+    },
+    {
+      "src": "/images/playtest/shot_04_blood_lake_gloop.png",
+      "width": 1280,
+      "height": 800,
+      "alt": "Reflective Blood Lake during an active gloop pour"
+    },
+    {
+      "src": "/images/playtest/shot_05_settlement_nobles.png",
+      "width": 1280,
+      "height": 800,
+      "alt": "Settlement skyline with Nobles and Monument"
+    }
   ],
   "faq": [
     {
-      "q": "Does playtest access end after Jan 5?",
-      "a": "Yes. The playtest closes on Jan 5, 2027 so we can wrap up final fixes ahead of the Feb 18, 2027 launch."
+      "q": "When does the playtest end?",
+      "a": "We are targeting Jan 5, 2027, though the end date may shift slightly while we wrap up final fixes ahead of the Feb 18, 2027 launch."
     },
     {
-      "q": "What if my Discord DMs are closed or a wave runs out of keys?",
+      "q": "What happens if my Discord DMs are closed or a wave runs out of keys?",
       "a": "If your DMs are closed, the bot shows your key privately inside #playtest-start-here. If a wave runs out, it puts you on the waitlist for the next batch."
-    },
-    {
-      "q": "Can I also get the $1.99 Supporter Pack at launch?",
-      "a": "Yes. You can switch between both cursors in Settings, and both Bone Pen badges appear side-by-side on your inscriptions."
     }
   ],
   "form_config": {
