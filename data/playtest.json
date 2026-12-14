@@ -1,193 +1,62 @@
 {
   "game_name": "Into the Planet's Flesh",
-  "edition_label": "FULL 1.0",
   "window_short": "Dec 16 - Jan 5",
   "window_full": "Dec 16, 2026 - Jan 5, 2027",
   "launch_date": "Feb 18, 2027",
-  "steam_app_id": "4724190",
-  "demo_app_id": "4797850",
-  "steam_branch": "beta",
   "steam_url": "https://store.steampowered.com/app/4724190/Into_the_Planets_Flesh/",
   "demo_url": "https://store.steampowered.com/app/4797850/",
   "discord_invite_url": "https://discord.gg/VexmsXSZkd",
   "discord_role": "@First Brood Playtester",
-  "discord_roles_channel": "#roles",
   "discord_claim_channel": "#playtest-start-here",
   "discord_claim_command": "/playtest",
-  "discord_zone_name": "PLAYTEST ZONE",
   "perks_infographic": {
     "src": "/images/playtest/playtester_perks_showcase.png",
-    "width": 1280,
-    "height": 760,
-    "alt": "First Brood Playtester Perks infographic showing the crowned Bone Pen badge, custom 3-eyed Playtester cursor with hover speed overlay and 8 color palettes, and permanent First Brood Credits and Discord role",
-    "caption": "Launch the 1.0 playtest build online on Steam at least once during the playtest window to unlock every perk above for free. Click to inspect full-size."
+    "width": 1080,
+    "height": 456,
+    "alt": "First Brood Playtester perks showing the Bone Pen badge, Playtester cursor, hover speed overlay, and 8 cursor color palettes"
   },
-  "first_brood_perks": [
+  "join_steps": [
+    "Join our Discord server, open #playtest-start-here, and click Claim Playtest Key (or type /playtest).",
+    "Redeem your Steam Playtest key in Steam under Games -> Activate a Product on Steam, then install the build.",
+    "Launch it online once before Jan 5 to keep your First Brood thank-you perks at 1.0 launch (Feb 18, 2027)."
+  ],
+  "perks": [
     {
-      "chip": "BONE PEN BADGE",
-      "title": "First Brood Inscription Badge",
-      "detail": "Leaves the crowned First Brood mark in the corner of every Bone Pen inscription you write. Verified server-side and shown side-by-side with the Supporter badge if you own both."
+      "label": "Bone Pen badge",
+      "detail": "A crowned First Brood mark stamped on every in-world inscription you leave."
     },
     {
-      "chip": "CURSOR + 8 PALETTES",
-      "title": "Playtester Cursor & Exact Color Swaps",
-      "detail": "Equip the 3-eyed Playtester cursor with its hover speed overlay in Settings, plus 8 crisp color-replacement palettes (Classic, Bone, Crimson, Gilded, Bile, Void, Amber, Frost)."
+      "label": "Playtester cursor + 8 color palettes",
+      "detail": "A 3-eyed cursor with hover speed overlay and 8 crisp color swaps in Settings."
     },
     {
-      "chip": "1.0 CREDITS",
-      "title": "Permanent First Brood Credits Spot",
-      "detail": "Opt in right inside Settings with your preferred name or handle to appear in the permanent First Brood Playtesters section of the live 1.0 Credits."
-    },
-    {
-      "chip": "STEAMID64 UNLOCK",
-      "title": "Kept Forever at Launch + Discord Role",
-      "detail": "Launch the beta build online on Steam at least once during the playtest window so your SteamID64 registers permanently for 1.0 launch on Feb 18, 2027 (or ask a Discord admin for an offline /claim-playtester grant). Claiming in Discord also grants the permanent @First Brood Playtester Discord role."
+      "label": "1.0 Credits + Discord role",
+      "detail": "An optional name or handle in the 1.0 Credits plus the permanent @First Brood Playtester Discord role."
     }
   ],
-  "discord_channels": [
-    {
-      "name": "#playtest-start-here",
-      "purpose": "Click 'Claim Playtest Key' (or run /playtest) while current wave stock is open, join the waitlist if a wave runs out, and read the pinned beta password and build notes"
-    },
-    {
-      "name": "#playtest-chat",
-      "purpose": "Spoiler-safe Act II-V discussion with fellow First Brood testers"
-    },
-    {
-      "name": "#playtest-bugs",
-      "purpose": "Structured bug forum for screenshots, logs, and edge cases"
-    },
-    {
-      "name": "#playtest-balance",
-      "purpose": "Pacing, economy walls, Relic crafting, and ending feedback"
-    }
-  ],
-  "form_config": {
-    "provider": "formsubmit",
-    "action": "https://formsubmit.co/2f732a8f870cc6d018591ee6175025de",
-    "subject": "[ITPF 1.0 Playtest] Fallback Email Steam Beta Key Request",
-    "note": "Optional fallback intake form for testers who cannot use the automated Discord key-claim bot in #playtest-start-here."
-  },
-  "campaign_highlights": [
-    "Acts I-V full campaign progression",
-    "Mining & Refinery Industry",
-    "Settlement Diplomacy & Guillotine",
-    "5x5 Relic Pavilion crafting",
-    "Portal Away-Squads & War Brood",
-    "Dual Endings + NG+"
-  ],
-  "steam_steps": [
-    {
-      "title": "Claim your key in Discord",
-      "detail": "Open #playtest-start-here and click 'Claim Playtest Key' (or run /playtest). Accounts at least 7 days old get 1 unique Steam key via DM (or a private in-channel message if DMs are closed) plus the @First Brood Playtester role while wave stock is open. If a wave runs out, the bot puts you on the waitlist for the next batch."
-    },
-    {
-      "title": "Activate on Steam (AppID 4724190)",
-      "detail": "In Steam, open Games -> Activate a Product on Steam and redeem your revocable Into the Planet's Flesh playtest key."
-    },
-    {
-      "title": "Switch to the private beta branch",
-      "detail": "Right-click Into the Planet's Flesh in your Steam Library, open Properties -> Betas, enter the beta branch password pinned in #playtest-start-here (or included in your fallback email) if prompted, click Check Code, and pick beta."
-    },
-    {
-      "title": "Launch online once to lock in your perks",
-      "detail": "Download and hit Play while online on Steam at least once during the playtest window so your SteamID64 registers permanently for First Brood perks (or ask a Discord admin to run /claim-playtester if you only played offline). If you played the Demo (AppID 4797850), you can import your Demo save right at startup."
-    }
-  ],
-  "focus_checklist": [
-    {
-      "id": "demo-import",
-      "title": "Demo to Full Save Transfer & Act I Pacing",
-      "badge": "PASS 1",
-      "open": true,
-      "items": [
-        "Cold-start FULL 1.0 and confirm Demo progression caps are lifted with smooth FPS and audio startup.",
-        "If you played the Steam Demo (AppID 4797850), test the startup Demo Save Import prompt (or manual Save -> Import Demo Save) and verify resources, Growth, and buildings carry over cleanly while leaving your Demo save intact.",
-        "Watch for any frame hitches or stalls during Growth 1-4 animations and the first Prestige transition into Near Flank."
-      ]
-    },
-    {
-      "id": "acts-2-5-pacing",
-      "title": "Acts II-V Pacing, Industry & Economy Walls",
-      "badge": "ACTS II-IV",
-      "open": false,
-      "items": [
-        "Act II Mining & Refinery Industry: Digging Station ore targeting, Miners/Carriers throughput, Silo & Refinery smelting, and Blood Basin fill pacing.",
-        "Act III Settlement Diplomacy & Guillotine: Pact Hall relations, appointing Council Nobles, spending Royal Charters, and Guillotine execution flow.",
-        "Act IV War Brood, Flesh Bomb, Greenhouse & Portals: Wave defense clarity, underground Flesh Bomb excavation, Harvest Program toggles, Portal Away-Squad timers, and Living Studies staffing.",
-        "Flag any point where progression feels stuck behind an unfair resource wall or unclear next objective."
-      ]
-    },
-    {
-      "id": "relic-pavilion",
-      "title": "5x5 Relic Pavilion Crafting & Ascension",
-      "badge": "RELICS",
-      "open": false,
-      "items": [
-        "Open small, medium, and special Relic parcels and test shaped 5x5 workbench recipes.",
-        "Try Ascending duplicate relics using Sparks and check tooltip clarity, rarity chimes, and drag/grid ergonomics."
-      ]
-    },
-    {
-      "id": "dual-endings",
-      "title": "Dual Endings (Sovereign Accord vs Tainted Flood) & NG+",
-      "badge": "ENDGAME",
-      "open": false,
-      "items": [
-        "Verify both endgame routes lead cleanly into the Sluice Lever finale, Wave 8 escalation, Final Film, and Credits.",
-        "After Credits, verify Cracked Planet unlock, achievement triggers, save/reload persistence, and NG+ Spore Migration launch."
-      ]
-    },
-    {
-      "id": "platform-perf",
-      "title": "Steam Deck, macOS & Windows Performance + Localization",
-      "badge": "PLATFORMS",
-      "open": false,
-      "items": [
-        "Steam Deck / Gamepad: navigate toolbar, building panels, 5x5 Relic grid, Pact Hall, and War Brood without mouse. Check focus rings and zero trapped modals.",
-        "macOS & Windows: check Retina sharpness, scroll zoom, audio output, and clean Quit -> Resume save persistence.",
-        "Localization & Text Size: if testing Korean, Japanese, or Simplified Chinese (or larger text sizes), flag any missing glyphs, clipping, or overlapping buttons."
-      ]
-    }
+  "try_ideas": [
+    "Import a Steam Demo save at startup, or start a fresh run through Act I.",
+    "Dig into the mines and build out the refinery in Act II.",
+    "Trade with or guillotine Nobles at the Settlement in Act III.",
+    "Craft and upgrade relics on the 5x5 Pavilion workbench.",
+    "Test the War Brood waves, Adventure Portals, and the new late-game endings."
   ],
   "faq": [
     {
-      "q": "Does the Steam Beta key stop working after Jan 5?",
-      "a": "Yes. Because Into the Planet's Flesh is unreleased until Feb 18, 2027, playtest keys are revocable Steam Release State Override keys that we manually revoke in Steamworks after the playtest closes on Jan 5, 2027."
+      "q": "Does playtest access end after Jan 5?",
+      "a": "Yes. The playtest closes on Jan 5, 2027 so we can wrap up final fixes ahead of the Feb 18, 2027 launch."
     },
     {
-      "q": "Do I keep my First Brood perks when I buy 1.0 at launch?",
-      "a": "Yes, forever. Launch the beta build online on Steam at least once during the playtest window so your SteamID64 registers permanently (or ask a Discord admin to run /claim-playtester if you only played offline). Your Bone Pen badge, Playtester cursor + 8 palettes, and Credits opt-in unlock automatically in the full retail release with an offline Steam Cloud receipt backup."
+      "q": "What if my Discord DMs are closed or a wave runs out of keys?",
+      "a": "If your DMs are closed, the bot shows your key privately inside #playtest-start-here. If a wave runs out, it puts you on the waitlist for the next batch."
     },
     {
-      "q": "What if my Discord DMs are turned off or a key wave runs out?",
-      "a": "If your DMs are closed, the bot shows your unique Steam key and 3-step install instructions in a private message only you can see inside #playtest-start-here. If all keys in the current wave are claimed, the bot adds your Discord account to the waitlist for the next batch."
-    },
-    {
-      "q": "Can I also stack the optional Supporter Pack ($1.99 DLC) at launch?",
-      "a": "Yep. If you are both a First Brood Playtester and a Supporter Pack owner, you can switch between both cursors in Settings and BOTH Bone Pen badges appear side-by-side on your inscriptions."
+      "q": "Can I also get the $1.99 Supporter Pack at launch?",
+      "a": "Yes. You can switch between both cursors in Settings, and both Bone Pen badges appear side-by-side on your inscriptions."
     }
   ],
-  "screenshots": [
-    {
-      "src": "/images/playtest/07_full_act2_mining_industry.png",
-      "caption": "Act II: Near Flank Mining & Refinery Industry",
-      "alt": "Into the Planet's Flesh Act II gameplay showing a giant red eye tumor above Near Flank mining stations and subterranean veins"
-    },
-    {
-      "src": "/images/playtest/08_full_act3_colony_overview.png",
-      "caption": "Act III: Expanding Colony & Mid-Game Systems",
-      "alt": "Into the Planet's Flesh Act III gameplay showing a sprawling mid-game colony with full resource HUD and toolbars"
-    },
-    {
-      "src": "/images/playtest/09_full_act4_war_brood_colony.png",
-      "caption": "Act IV: War Brood, Flesh Bomb & Portals",
-      "alt": "Into the Planet's Flesh Act IV gameplay showing the massive colony under a crimson sky with Flesh Bomb ready prompt and full hotbar"
-    },
-    {
-      "src": "/images/playtest/10_full_act5_sovereign_accord.png",
-      "caption": "Act V: Sovereign Accord Endgame Colony",
-      "alt": "Into the Planet's Flesh Act V endgame gameplay showing the towering core structure and mature late-game colony"
-    }
-  ]
+  "form_config": {
+    "action": "https://formsubmit.co/2f732a8f870cc6d018591ee6175025de",
+    "subject": "[ITPF 1.0 Playtest] Email Steam Playtest Key Request"
+  }
 }

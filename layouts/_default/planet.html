@@ -3,7 +3,7 @@
 <header><h1 class="site-heading">{{ $g.name }}</h1><p class="game-description">{{ $g.short_description }}</p>
 <div class="game-actions"><a class="retro-btn" href="{{ $g.steam_url }}">Add to your wishlist</a><a href="{{ $g.demo_url }}">Download Demo</a></div>
 <div class="playtest-callout">
-  <p><strong>Pre-Launch Playtest ({{ .Site.Data.playtest.window_short }}):</strong> Play the full 5-Act 1.0 campaign ahead of launch on Steam's private <code>{{ .Site.Data.playtest.steam_branch }}</code> branch and earn the permanent <code>{{ .Site.Data.playtest.discord_role }}</code> Discord role.</p>
+  <p><strong>Pre-Launch Playtest ({{ .Site.Data.playtest.window_short }}):</strong> Play the full 5-Act 1.0 game early on Steam and keep permanent First Brood thank-you perks at launch.</p>
   <a class="retro-btn" href="/playtest/">Join the Playtest →</a>
 </div>
 <dl class="game-facts"><div><dt>Developer</dt><dd>{{ $g.developer }}</dd></div><div><dt>Release Date</dt><dd>{{ $g.release }}</dd></div><div><dt>OS</dt><dd>Windows</dd></div></dl></header>
