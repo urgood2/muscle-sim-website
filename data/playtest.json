@@ -10,9 +10,9 @@
   "discord_claim_channel": "#playtest-start-here",
   "discord_claim_command": "/playtest",
   "perks_infographic": {
-    "src": "/images/playtest/playtester_perks_showcase.png",
+    "src": "/images/playtest/playtester_perks_showcase_notext.png",
     "width": 1120,
-    "height": 540,
+    "height": 396,
     "alt": "Playtester perks showing the Bone Pen Playtester Badge, Cursor with Eyeballs, Speed Overlay, 8 cursor color palettes, and 1.0 Credits Spot"
   },
   "perks": [
@@ -22,11 +22,11 @@
     },
     {
       "label": "Cursor with Eyeballs + 8 palettes",
-      "detail": "Custom cursor with eyeballs, hover speed overlay, and 8 crisp color palettes in Settings."
+      "detail": "Custom cursor with eyeballs, hover speed overlay, and 8 color palettes in Settings."
     },
     {
       "label": "1.0 Credits Spot + Discord role",
-      "detail": "Optional name or handle in the 1.0 Credits plus the permanent Playtester role on Discord."
+      "detail": "Your Steam name automatically listed in the 1.0 Credits plus the permanent Playtester role on Discord."
     }
   ],
   "try_ideas": [
@@ -71,7 +71,7 @@
   "faq": [
     {
       "q": "When does the playtest end?",
-      "a": "We are targeting Jan 5, 2027, though the end date may shift slightly while we wrap up final fixes ahead of the Feb 18, 2027 launch."
+      "a": "I am targeting Jan 5, 2027, though the end date may shift slightly while I wrap up final fixes ahead of the Feb 18, 2027 launch."
     },
     {
       "q": "What happens if my Discord DMs are closed or a wave runs out of keys?",
