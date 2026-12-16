@@ -1,14 +1,58 @@
 {
   "game_name": "Into the Planet's Flesh",
   "window_short": "Dec 16 - early Jan",
+  "window_lead": "Dec 16 to early Jan (targeting Jan 5)",
   "window_full": "Dec 16, 2026 to early January 2027 (targeting Jan 5, end date may shift slightly)",
   "launch_date": "Feb 18, 2027",
   "steam_url": "https://store.steampowered.com/app/4724190/Into_the_Planets_Flesh/",
   "demo_url": "https://store.steampowered.com/app/4797850/",
+  "steam_register_key_url": "https://store.steampowered.com/account/registerkey",
   "discord_invite_url": "https://discord.gg/VexmsXSZkd",
   "discord_role": "@Playtester",
   "discord_claim_channel": "#playtest-start-here",
   "discord_claim_command": "/playtest",
+  "gameplay_clip": {
+    "src": "/images/playtest/playtest_gameplay_clip.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Looping gameplay clip of a mid-game Into the Planet's Flesh colony with harvesting bugs, blood veins, underground organs, and an active portal"
+  },
+  "join_steps": [
+    {
+      "number": 1,
+      "title": "Claim your key in Discord",
+      "screenshots": [
+        {
+          "src": "/images/playtest/step1_discord_claim.png",
+          "width": 1059,
+          "height": 624,
+          "alt": "Discord #playtest-start-here channel showing the Claim Playtest Key button and confirmation message"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Redeem and install on Steam",
+      "screenshots": [
+        {
+          "src": "/images/playtest/step2_steam_activate.png",
+          "width": 771,
+          "height": 341,
+          "alt": "Steam Games menu highlighting Activate a Product on Steam"
+        },
+        {
+          "src": "/images/playtest/step2_steam_code.jpg",
+          "width": 1047,
+          "height": 606,
+          "alt": "Steam Product Activation dialog showing the Product Code input field"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Launch online once to lock in perks"
+    }
+  ],
   "perks_infographic": {
     "src": "/images/playtest/playtester_perks_showcase_notext.png",
     "width": 1120,

@@ -8,7 +8,7 @@
     </div>
     <h1 class="pt-title">{{ $p.game_name }}: Pre-Launch Playtest</h1>
     <p class="pt-lead">
-      Help test the full 5-Act game before my {{ $p.launch_date }} Steam launch. The playtest runs {{ $p.window_full }} on Windows, macOS, and Steam Deck, and playtesters keep permanent cosmetic thank-you perks when 1.0 ships.
+      Help test the full game before its {{ $p.launch_date }} Steam launch! Runs {{ $p.window_lead }} on Windows, macOS, and Steam Deck, with permanent cosmetic thank-you perks for 1.0.
     </p>
     <div class="pt-actions">
       <a class="pt-btn" href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">
@@ -18,16 +18,59 @@
         Steam Store Page
       </a>
     </div>
+    {{- with $p.gameplay_clip -}}
+    <figure class="pt-clip">
+      <a href="{{ .src }}" target="_blank" rel="noopener" data-lightbox-src="{{ .src }}" data-lightbox-alt="{{ .alt }}">
+        <img
+          src="{{ .src }}"
+          width="{{ .width }}"
+          height="{{ .height }}"
+          decoding="async"
+          alt="{{ .alt }}">
+      </a>
+    </figure>
+    {{- end -}}
   </header>
 
   <section class="pt-section" id="join" aria-labelledby="join-heading">
     <h2 id="join-heading">How to Join</h2>
-    <ol class="pt-steps">
-      <li>Join my <a href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">Discord server</a>, open <code>{{ $p.discord_claim_channel }}</code>, and click <strong>Claim Playtest Key</strong> (or type <code>{{ $p.discord_claim_command }}</code>).</li>
-      <li>Redeem your Steam Playtest key in Steam under <strong>Games &rarr; Activate a Product on Steam</strong>, then install <strong>{{ $p.game_name }} Playtest</strong> from your Library.</li>
-      <li>Launch the playtest online at least once before it closes so your playtester thank-you perks carry over to the 1.0 launch on {{ $p.launch_date }}.</li>
+    <ol class="pt-ladder" role="list">
+      {{ range $p.join_steps }}
+      <li class="pt-ladder__item">
+        <span class="pt-ladder__num" aria-hidden="true">{{ .number }}</span>
+        <div class="pt-ladder__body">
+          <h3 class="pt-ladder__title">{{ .title }}</h3>
+          <p class="pt-ladder__desc">
+            {{- if eq (int .number) 1 -}}
+              <a href="{{ $p.discord_invite_url }}" target="_blank" rel="noopener">Join the Discord server</a>, open <code>{{ $p.discord_claim_channel }}</code>, and click <strong>Claim Playtest Key</strong> (or run <code>{{ $p.discord_claim_command }}</code>).
+            {{- else if eq (int .number) 2 -}}
+              Activate your key on <a href="{{ $p.steam_register_key_url }}" target="_blank" rel="noopener">Steam's web activation page</a> or in Steam under <strong>Games &rarr; Activate a Product on Steam</strong>, then install <strong>{{ $p.game_name }} Playtest</strong>.
+            {{- else if eq (int .number) 3 -}}
+              Open the playtest while connected to Steam at least once before it closes so your permanent 1.0 perks bind to your Steam account.
+            {{- end -}}
+          </p>
+          {{- $validShots := slice -}}
+          {{- range .screenshots -}}
+            {{- if fileExists (printf "static%s" .src) -}}
+              {{- $validShots = $validShots | append . -}}
+            {{- end -}}
+          {{- end -}}
+          {{- if gt (len $validShots) 0 -}}
+          <div class="pt-step-shots{{ if gt (len $validShots) 1 }} pt-step-shots--pair{{ end }}">
+            {{- range $validShots -}}
+            <figure class="pt-step-shot">
+              <a href="{{ .src }}" target="_blank" rel="noopener" data-lightbox-src="{{ .src }}" data-lightbox-alt="{{ .alt }}">
+                <img src="{{ .src }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} loading="lazy" alt="{{ .alt }}">
+              </a>
+            </figure>
+            {{- end -}}
+          </div>
+          {{- end -}}
+        </div>
+      </li>
+      {{ end }}
     </ol>
-    <p class="pt-note">
+    <p class="pt-note pt-demo-note">
       If you played the Steam Demo, the game will offer to import your Demo save when you boot it up.
     </p>
 
@@ -69,7 +112,7 @@
 
   <section class="pt-section" id="perks" aria-labelledby="perks-heading">
     <h2 id="perks-heading">Thank-You Perks</h2>
-    <p>Launch the playtest online once during the playtest window to keep these free cosmetic thank-you gifts forever. If you only played offline, message the developer in Discord so I can add your account manually.</p>
+    <p>Launch the playtest online once before it ends to carry these cosmetics into 1.0. If you only played offline, message me in Discord and I can add your account manually.</p>
     <figure class="pt-showcase">
       <a href="{{ $p.perks_infographic.src }}" target="_blank" rel="noopener" data-lightbox-src="{{ $p.perks_infographic.src }}" data-lightbox-alt="{{ $p.perks_infographic.alt }}">
         <img

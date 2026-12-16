@@ -9,6 +9,10 @@ body main article.playtest-guide {
   --pt-rule: rgba(110, 102, 122, 0.22);
   --pt-code-bg: rgba(110, 102, 122, 0.11);
   --pt-input-bg: #f6f4f8;
+  --pt-pill-bg: rgba(110, 102, 122, 0.045);
+  --pt-pill-hover-bg: rgba(110, 102, 122, 0.1);
+  --pt-pill-border: rgba(110, 102, 122, 0.32);
+  --pt-pill-hover-border: rgba(110, 102, 122, 0.52);
   width: 100%;
   max-width: 740px;
   margin: 0 auto;
@@ -29,6 +33,10 @@ body main article.playtest-guide {
   --pt-rule: rgba(255, 255, 255, 0.13);
   --pt-code-bg: rgba(255, 255, 255, 0.09);
   --pt-input-bg: #1e1b24;
+  --pt-pill-bg: rgba(255, 255, 255, 0.04);
+  --pt-pill-hover-bg: rgba(255, 255, 255, 0.09);
+  --pt-pill-border: rgba(255, 255, 255, 0.22);
+  --pt-pill-hover-border: rgba(255, 255, 255, 0.4);
 }
 
 body main article.playtest-guide *:not(code) {
@@ -57,6 +65,7 @@ body main article.playtest-guide code {
   padding: 2px 6px;
   border-radius: 4px;
   color: var(--pt-text);
+  white-space: nowrap;
 }
 
 /* Header */
@@ -143,6 +152,34 @@ body main article.playtest-guide .pt-link {
   font-weight: 500 !important;
 }
 
+/* Looping gameplay preview clip */
+body main article.playtest-guide .pt-clip {
+  margin: 28px 0 0;
+}
+
+body main article.playtest-guide .pt-clip a {
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--pt-rule);
+  background: #151319;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease;
+}
+
+body main article.playtest-guide .pt-clip a:hover,
+body main article.playtest-guide .pt-clip a:focus-visible {
+  border-color: var(--pt-accent);
+}
+
+body main article.playtest-guide .pt-clip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  image-rendering: -webkit-optimize-contrast;
+}
+
 /* Sections */
 body main article.playtest-guide .pt-section {
   padding: 32px 0;
@@ -166,18 +203,133 @@ body main article.playtest-guide .pt-section p:last-child {
   margin-bottom: 0;
 }
 
-body main article.playtest-guide .pt-steps {
-  margin: 0 0 18px;
-  padding-left: 24px;
+/* 3-step visual ladder */
+body main article.playtest-guide .pt-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-body main article.playtest-guide .pt-steps li {
-  margin-bottom: 12px;
-  padding-left: 4px;
+body main article.playtest-guide .pt-ladder__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 16px;
+  padding-bottom: 22px;
 }
 
-body main article.playtest-guide .pt-steps li:last-child {
-  margin-bottom: 0;
+body main article.playtest-guide .pt-ladder__item:last-child {
+  padding-bottom: 0;
+}
+
+body main article.playtest-guide .pt-ladder__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 38px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--pt-rule);
+  border-radius: 1px;
+}
+
+body main article.playtest-guide .pt-ladder__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 0;
+  border-radius: 999px;
+  background: var(--pt-accent);
+  color: var(--pt-accent-fg) !important;
+  font-size: 15px;
+  font-weight: 700 !important;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+body main article.playtest-guide .pt-ladder__body {
+  min-width: 0;
+}
+
+body main article.playtest-guide .pt-section .pt-ladder__title {
+  margin: 4px 0 4px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 700 !important;
+  line-height: 1.4;
+  color: var(--pt-text);
+}
+
+body main article.playtest-guide .pt-section .pt-ladder__desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--pt-muted) !important;
+}
+
+body main article.playtest-guide .pt-section .pt-ladder__desc strong {
+  color: var(--pt-text) !important;
+}
+
+body main article.playtest-guide .pt-section .pt-ladder__desc a {
+  color: var(--pt-accent) !important;
+}
+
+body main article.playtest-guide .pt-section .pt-ladder__desc code {
+  color: var(--pt-text) !important;
+}
+
+body main article.playtest-guide .pt-step-shots {
+  margin: 12px 0 2px;
+  max-width: 480px;
+}
+
+body main article.playtest-guide .pt-step-shots--pair {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+body main article.playtest-guide .pt-step-shot {
+  margin: 0;
+}
+
+body main article.playtest-guide .pt-step-shot a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--pt-rule);
+  background: #151319;
+  text-decoration: none !important;
+  cursor: zoom-in;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+body main article.playtest-guide .pt-step-shot a:hover,
+body main article.playtest-guide .pt-step-shot a:focus-visible {
+  border-color: var(--pt-accent);
+  opacity: 0.94;
+}
+
+body main article.playtest-guide .pt-step-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Demo save import note */
+body main article.playtest-guide .pt-section .pt-demo-note {
+  margin: 18px 0 0;
 }
 
 body main article.playtest-guide .pt-list {
@@ -298,20 +450,52 @@ body main article.playtest-guide .pt-alert {
 }
 
 body main article.playtest-guide .pt-fallback {
-  margin-top: 14px;
+  margin-top: 18px;
 }
 
 body main article.playtest-guide .pt-fallback summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 1px solid var(--pt-pill-border);
+  border-radius: 20px;
+  background: var(--pt-pill-bg);
   cursor: pointer;
-  font-size: 15px;
-  color: var(--pt-muted) !important;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 14.5px;
+  font-weight: 500 !important;
+  line-height: 1.35;
+  color: var(--pt-text) !important;
+  text-decoration: none;
   list-style: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+body main article.playtest-guide .pt-fallback summary:hover,
+body main article.playtest-guide .pt-fallback summary:focus-visible {
+  background: var(--pt-pill-hover-bg);
+  border-color: var(--pt-pill-hover-border);
 }
 
 body main article.playtest-guide .pt-fallback summary::-webkit-details-marker {
   display: none;
+}
+
+body main article.playtest-guide .pt-fallback summary::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-right: 1.75px solid var(--pt-muted);
+  border-bottom: 1.75px solid var(--pt-muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+body main article.playtest-guide .pt-fallback[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
 }
 
 body main article.playtest-guide .pt-form {
@@ -395,6 +579,41 @@ body main article.playtest-guide .pt-footer {
 
   body main article.playtest-guide .pt-section {
     padding: 24px 0;
+  }
+
+  body main article.playtest-guide .pt-ladder__item {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+
+  body main article.playtest-guide .pt-ladder__item:not(:last-child)::before {
+    left: 13px;
+    top: 34px;
+    bottom: 5px;
+  }
+
+  body main article.playtest-guide .pt-ladder__num {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  body main article.playtest-guide .pt-section .pt-ladder__title {
+    margin: 3px 0 4px;
+    font-size: 16px;
+  }
+
+  body main article.playtest-guide .pt-section .pt-ladder__desc {
+    font-size: 15px;
+  }
+
+  body main article.playtest-guide .pt-step-shots {
+    max-width: 100%;
+  }
+
+  body main article.playtest-guide .pt-step-shots--pair {
+    grid-template-columns: 1fr;
   }
 
   body main article.playtest-guide .pt-gallery {
