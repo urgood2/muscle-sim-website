@@ -69,8 +69,12 @@
       "detail": "Custom cursor with eyeballs, hover speed overlay, and 8 color palettes in Settings."
     },
     {
-      "label": "1.0 Credits Spot + Discord role",
-      "detail": "Your Steam name automatically listed in the 1.0 Credits plus the permanent Playtester role on Discord."
+      "label": "1.0 Credits Spot",
+      "detail": "Your Steam name automatically listed in the 1.0 Credits."
+    },
+    {
+      "label": "Permanent Playtester Role (Discord)",
+      "detail": "Grants advance testing of other games I make, as well as beta versions of Into the Planet's Flesh."
     }
   ],
   "try_ideas": [
